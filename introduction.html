@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Profile Form</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 40px;
+      }
+      .container {
+        background: white;
+        padding: 25px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #005fcc;
+      }
+      .output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f0ff;
+        border-radius: 8px;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+
+    <div class="container">
+      <h2>Enter Your Profile</h2>
+
+      <input type="text" id="name" placeholder="Enter your name">
+      <input type="text" id="country" placeholder="Enter your country">
+      <input type="text" id="food" placeholder="Enter your favorite food">
+      <input type="text" id="interest" placeholder="Enter your interest">
+
+      <button onclick="showProfile()">Submit</button>
+
+      <div id="result" class="output" style="display:none;"></div>
+    </div>
+
+    <script>
+      function showProfile() {
+        let name = document.getElementById("name").value;
+        let country = document.getElementById("country").value;
+        let food = document.getElementById("food").value;
+        let interest = document.getElementById("interest").value;
+
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").innerHTML = `
+          <strong>Your Profile:</strong><br><br>
+          Name: ${name}<br>
+          Country: ${country}<br>
+          Food: ${food}<br>
+          Interest: ${interest}
+        `;
+      }
+    </script>
+
+  </body>
+</html>
